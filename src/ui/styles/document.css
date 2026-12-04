@@ -1,0 +1,381 @@
+/* Representación impresa. Tamaños en px a 96 ppp: la hoja A4 mide 794 px de ancho. */
+.sheet {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: #1b2433;
+  font-family: var(--font-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+.sheet--a4 {
+  width: 794px;
+  min-height: 1123px;
+  padding: 48px 52px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.sheet--ticket {
+  width: 302px;
+  padding: 16px 14px 20px;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+/* La marca de agua va encima del contenido, con poca opacidad, para que nada la tape. */
+.watermark {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.watermark span {
+  font-size: 52px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: rgb(27 36 51 / 9%);
+  /* A 40° la frase entra en el ancho útil del A4 impreso sin cortarse. */
+  transform: rotate(-40deg);
+}
+
+.sheet--ticket .watermark span {
+  font-size: 30px;
+  transform: rotate(-72deg);
+}
+
+.doc-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+.doc-issuer p + p {
+  margin-top: 2px;
+}
+
+.doc-issuer-name {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.doc-box {
+  flex: none;
+  min-width: 250px;
+  padding: 12px 20px;
+  border: 1.5px solid #1b2433;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.doc-box-title {
+  margin: 4px 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.doc-box-id {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.doc-parties {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 24px;
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border: 1px solid #d8dade;
+  border-radius: 4px;
+}
+
+.doc-fields {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  gap: 2px 12px;
+}
+
+.doc-fields dt {
+  color: #5b6472;
+}
+
+.doc-fields dd {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.doc-lines {
+  width: 100%;
+  margin-bottom: 18px;
+  border-collapse: collapse;
+}
+
+.doc-lines th {
+  padding: 6px;
+  border-bottom: 1.5px solid #1b2433;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+}
+
+.doc-lines th.num {
+  text-align: right;
+}
+
+.doc-lines td {
+  padding: 6px;
+  border-bottom: 1px solid #d8dade;
+  vertical-align: top;
+}
+
+.doc-lines td:nth-child(4) {
+  width: 46%;
+}
+
+.doc-line-note {
+  display: block;
+  font-size: 12px;
+  color: #5b6472;
+}
+
+.doc-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  align-items: start;
+  gap: 24px;
+}
+
+.doc-words {
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.doc-installments {
+  margin-bottom: 14px;
+  border-collapse: collapse;
+}
+
+.doc-installments caption {
+  margin-bottom: 2px;
+  font-weight: 700;
+  text-align: left;
+}
+
+.doc-installments th,
+.doc-installments td {
+  padding: 2px 16px 2px 0;
+  text-align: left;
+}
+
+.doc-installments th {
+  font-size: 12px;
+  color: #5b6472;
+  font-weight: 600;
+}
+
+.doc-installments .num {
+  padding-right: 0;
+  text-align: right;
+}
+
+.doc-qr {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.qr {
+  flex: none;
+  display: block;
+}
+
+.qr-error {
+  font-size: 12px;
+  color: #b42318;
+}
+
+.doc-legal {
+  max-width: 300px;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: #5b6472;
+}
+
+.doc-totals {
+  padding: 8px 12px;
+  border: 1px solid #d8dade;
+  border-radius: 4px;
+}
+
+.doc-totals-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 0;
+}
+
+.doc-totals-row dt {
+  color: #5b6472;
+}
+
+.doc-totals-row dd {
+  font-weight: 600;
+}
+
+.doc-totals-row--grand {
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 1.5px solid #1b2433;
+  font-size: 15px;
+}
+
+.doc-totals-row--grand dt {
+  color: #1b2433;
+  font-weight: 700;
+}
+
+.doc-totals-row--grand dd {
+  font-weight: 700;
+}
+
+/* Ticket de 80 mm */
+.ticket-center {
+  text-align: center;
+}
+
+.sheet--ticket .doc-issuer-name {
+  font-size: 15px;
+}
+
+.ticket-block {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #5b6472;
+}
+
+.sheet--ticket .doc-box-title {
+  font-size: 12.5px;
+}
+
+.sheet--ticket .doc-box-id {
+  font-size: 15px;
+}
+
+.ticket-lines li + li {
+  margin-top: 6px;
+}
+
+.ticket-line-math {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sheet--ticket .doc-totals {
+  padding: 0;
+  border: 0;
+}
+
+.sheet--ticket .doc-totals-row--grand {
+  font-size: 14px;
+}
+
+.sheet--ticket .doc-words {
+  margin-bottom: 0;
+}
+
+.sheet--ticket .doc-installments {
+  width: 100%;
+  margin: 8px 0 0;
+}
+
+.sheet--ticket .qr {
+  margin: 4px auto 6px;
+}
+
+.sheet--ticket .doc-legal {
+  max-width: none;
+  font-size: 11px;
+}
+
+/* Visor de XML */
+.xml-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.xml-note {
+  flex: 1 1 280px;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.xml-viewer > .inline-error {
+  margin: 12px 16px 0;
+}
+
+.xml-file {
+  padding: 10px 16px 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink-muted);
+  overflow-wrap: anywhere;
+}
+
+.xml-code {
+  margin: 0;
+  padding: 12px 16px 20px;
+  overflow: auto;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre;
+  tab-size: 2;
+  color: var(--ink);
+}
+
+.xml-code:focus-visible {
+  outline-offset: -2px;
+}
+
+.xml-punct,
+.xml-decl,
+.xml-comment {
+  color: #5b6472;
+}
+
+.xml-tag {
+  color: #0f4c81;
+}
+
+.xml-attr {
+  color: #7a4a00;
+}
+
+.xml-value {
+  color: #166534;
+}
+
+@media (max-width: 640px) {
+  .xml-code {
+    font-size: 12px;
+  }
+}

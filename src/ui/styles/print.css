@@ -1,0 +1,85 @@
+/*
+ * Impresión: solo la hoja. Se usan páginas con nombre para que el A4 y el
+ * ticket de 80 mm tengan su propio tamaño de papel.
+ */
+@page {
+  margin: 12mm;
+}
+
+@page a4 {
+  size: A4;
+  margin: 12mm;
+}
+
+@page ticket {
+  size: 80mm 297mm;
+  margin: 0;
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .no-print,
+  .skip-link,
+  .app-header,
+  .app-notices,
+  .workspace-form,
+  .tabs,
+  .back-link,
+  .notice {
+    display: none !important;
+  }
+
+  .main,
+  .workspace,
+  .workspace-preview,
+  .page,
+  .tabpanel,
+  .preview,
+  .sheet-viewport,
+  .sheet-fit {
+    display: block !important;
+    position: static !important;
+    max-width: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+  }
+
+  .sheet-scaler {
+    zoom: 1 !important;
+  }
+
+  .sheet {
+    border: 0;
+  }
+
+  /* Alto mínimo de una página útil: la marca de agua queda al centro de la hoja. */
+  .sheet--a4 {
+    page: a4;
+    width: auto;
+    min-height: 265mm;
+    padding: 0;
+  }
+
+  .sheet--ticket {
+    page: ticket;
+    width: 80mm;
+    padding: 4mm;
+  }
+
+  .doc-lines thead {
+    display: table-header-group;
+  }
+
+  .doc-lines tr,
+  .doc-summary,
+  .doc-qr {
+    break-inside: avoid;
+  }
+}

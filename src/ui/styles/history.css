@@ -1,0 +1,179 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 16px;
+  margin: 16px 0 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.filters .field {
+  flex: 1 1 170px;
+  max-width: 220px;
+}
+
+.filters-clear {
+  min-height: 40px;
+}
+
+.results-count {
+  margin-bottom: 8px;
+  font-size: 15px;
+  color: var(--ink-muted);
+}
+
+.records {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-collapse: collapse;
+  background: var(--paper);
+}
+
+.records th {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--canvas);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  color: var(--ink-muted);
+}
+
+.records th.num {
+  text-align: right;
+}
+
+.records td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.records tbody tr:hover {
+  background: #fafaf8;
+}
+
+.record-link {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.record-type {
+  display: block;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.record-customer {
+  max-width: 320px;
+  overflow-wrap: anywhere;
+}
+
+.record-actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 48px 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--paper);
+  text-align: center;
+}
+
+.empty-state svg {
+  color: var(--ink-muted);
+}
+
+.empty-state h2 {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.empty-state p {
+  max-width: 460px;
+  color: var(--ink-muted);
+}
+
+.empty-state--compact {
+  padding: 32px 24px;
+}
+
+/* En pantallas angostas la tabla pasa a una lista de fichas. */
+@media (max-width: 720px) {
+  .records thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .records,
+  .records tbody,
+  .records tr,
+  .records td {
+    display: block;
+  }
+
+  .records tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 12px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .records td {
+    padding: 0;
+    border: 0;
+  }
+
+  .records td[data-label='Comprobante'] {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .records td[data-label='Total'] {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  .records td[data-label='Fecha'],
+  .records td[data-label='Pago'],
+  .records td[data-label='Cliente'] {
+    grid-column: 1 / -1;
+    font-size: 15px;
+  }
+
+  .records td[data-label='Fecha']::before,
+  .records td[data-label='Pago']::before {
+    content: attr(data-label) ': ';
+    color: var(--ink-muted);
+  }
+
+  .record-customer {
+    max-width: none;
+  }
+
+  .record-actions {
+    grid-column: 1 / -1;
+    text-align: left;
+    margin-top: 4px;
+  }
+
+  .filters .field {
+    max-width: none;
+  }
+}
